@@ -6,7 +6,8 @@
 
 <title>Factura Obvio Case</title>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 :root {
@@ -61,7 +62,7 @@ button.secundario {
   min-height:1056px;
   margin:auto;
   background:white;
-  padding:26px 32px;
+  padding:24px 30px;
   overflow:hidden;
   border-radius:8px;
   box-shadow:0 4px 18px rgba(0,0,0,.12);
@@ -93,13 +94,13 @@ button.secundario {
   align-items:start;
   border-bottom:2px solid var(--borde);
   padding-bottom:10px;
-  margin-bottom:12px;
+  margin-bottom:10px;
 }
 
 h1 {
   margin:0 0 8px;
   color:var(--morado);
-  font-size:32px;
+  font-size:31px;
   line-height:1.05;
 }
 
@@ -109,8 +110,8 @@ h1 {
 }
 
 .logo-arriba {
-  width:135px;
-  height:135px;
+  width:132px;
+  height:132px;
   object-fit:contain;
 }
 
@@ -125,13 +126,13 @@ input {
   width:100%;
   border:1.5px solid var(--borde);
   border-radius:6px;
-  padding:8px;
+  padding:7px;
   font-size:14px;
   background:rgba(255,255,255,.92);
 }
 
 .grupo {
-  margin-bottom:8px;
+  margin-bottom:7px;
 }
 
 .titulo-seccion {
@@ -139,54 +140,54 @@ input {
   background:var(--morado);
   color:white;
   font-weight:bold;
-  padding:7px 12px;
+  padding:6px 11px;
   border-radius:6px;
-  margin:7px 0 8px;
-  font-size:14px;
+  margin:6px 0 7px;
+  font-size:13px;
 }
 
 .grid-cliente {
   display:grid;
   grid-template-columns:1fr;
-  gap:7px;
+  gap:6px;
 }
 
 .producto {
   display:grid;
   grid-template-columns:2fr 1fr .7fr 1fr 1fr;
   gap:6px;
-  margin-bottom:6px;
+  margin-bottom:5px;
 }
 
 .producto label {
   text-align:center;
   color:var(--morado);
-  font-size:10.5px;
+  font-size:10.3px;
 }
 
 .texto-condiciones {
-  font-size:12.2px;
-  line-height:1.31;
+  font-size:11.8px;
+  line-height:1.27;
   margin:0;
   padding-left:18px;
 }
 
 .aceptacion {
-  font-size:12.3px;
-  line-height:1.33;
+  font-size:11.9px;
+  line-height:1.3;
 }
 
 .firmas {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:18px;
-  margin-top:10px;
+  margin-top:8px;
 }
 
 .firma-box {
   border:1.5px solid var(--borde);
   border-radius:8px;
-  padding:8px;
+  padding:7px;
   background:rgba(255,255,255,.94);
 }
 
@@ -194,20 +195,20 @@ input {
   text-align:center;
   color:var(--morado);
   font-weight:bold;
-  font-size:13px;
-  margin-bottom:5px;
+  font-size:12px;
+  margin-bottom:4px;
 }
 
 .firma-ayuda {
   text-align:center;
-  font-size:11px;
-  margin-bottom:5px;
+  font-size:10.5px;
+  margin-bottom:4px;
   color:#555;
 }
 
 canvas {
   width:100%;
-  height:120px;
+  height:105px;
   border:2px dashed #888;
   border-radius:8px;
   background:white;
@@ -216,24 +217,24 @@ canvas {
 }
 
 .mini-btn {
-  margin-top:6px;
+  margin-top:5px;
   width:100%;
-  padding:8px;
-  font-size:12px;
+  padding:7px;
+  font-size:11px;
   background:#555;
   border-radius:6px;
 }
 
 .footer {
-  margin-top:10px;
+  margin-top:8px;
   border-top:2px solid var(--borde);
-  padding-top:8px;
+  padding-top:7px;
   display:flex;
   justify-content:space-between;
   align-items:center;
   color:var(--morado);
   font-weight:bold;
-  font-size:14px;
+  font-size:13px;
 }
 
 @media(max-width:850px) {
@@ -248,40 +249,32 @@ canvas {
   .wrapper-hoja {
     overflow-x:auto;
     -webkit-overflow-scrolling:touch;
+    height:560px;
   }
 
   .hoja {
     width:816px;
     min-height:1056px;
-    padding:26px 32px;
-    transform:scale(.47);
+    padding:24px 30px;
+    transform:scale(.50);
     transform-origin:top left;
     margin-left:0;
-    margin-bottom:-540px;
-  }
-
-  .wrapper-hoja {
-    height:520px;
+    margin-bottom:-520px;
   }
 
   button {
     font-size:15px;
     padding:15px;
   }
-
-  canvas {
-    height:120px;
-  }
 }
 
 @media(min-width:430px) and (max-width:850px) {
   .hoja {
-    transform:scale(.52);
-    margin-bottom:-500px;
+    transform:scale(.55);
+    margin-bottom:-480px;
   }
-
   .wrapper-hoja {
-    height:570px;
+    height:610px;
   }
 }
 
@@ -305,7 +298,7 @@ canvas {
     min-height:1056px;
     box-shadow:none;
     border-radius:0;
-    padding:26px 32px;
+    padding:24px 30px;
     transform:none !important;
     margin:0 auto;
   }
@@ -476,48 +469,91 @@ function limpiarFormulario() {
   localStorage.removeItem("facturaObvioActual");
 }
 
-function descargarPDF() {
+async function descargarPDF() {
   guardarLocal(false);
 
   const hoja = document.getElementById("factura");
+  const wrapper = document.querySelector(".wrapper-hoja");
   const numero = document.getElementById("facturaNumero").value || "factura";
   const cliente = (document.getElementById("cliente").value || "cliente").replaceAll(" ", "_");
 
-  const escalaOriginal = hoja.style.transform;
-  const margenOriginal = hoja.style.marginBottom;
-  const sombraOriginal = hoja.style.boxShadow;
-  const radioOriginal = hoja.style.borderRadius;
+  const estilosOriginales = {
+    transform: hoja.style.transform,
+    marginBottom: hoja.style.marginBottom,
+    boxShadow: hoja.style.boxShadow,
+    borderRadius: hoja.style.borderRadius,
+    width: hoja.style.width,
+    minHeight: hoja.style.minHeight,
+    overflow: hoja.style.overflow,
+    wrapperHeight: wrapper.style.height,
+    wrapperOverflow: wrapper.style.overflow
+  };
 
+  // Esto evita el corte en iPhone: genera la captura con la hoja completa, no con el tamaño visible del celular.
   hoja.style.transform = "none";
   hoja.style.marginBottom = "0";
   hoja.style.boxShadow = "none";
   hoja.style.borderRadius = "0";
+  hoja.style.width = "816px";
+  hoja.style.minHeight = "1056px";
+  hoja.style.overflow = "visible";
+  wrapper.style.height = "auto";
+  wrapper.style.overflow = "visible";
 
-  const opciones = {
-    margin: 0,
-    filename: numero + "_" + cliente + ".pdf",
-    image: { type: "jpeg", quality: 1 },
-    html2canvas: {
-      scale: 3,
+  await new Promise(resolve => setTimeout(resolve, 250));
+
+  try {
+    const canvas = await html2canvas(hoja, {
+      scale: 2,
       useCORS: true,
+      backgroundColor: "#ffffff",
+      scrollX: 0,
       scrollY: 0,
+      windowWidth: 816,
+      windowHeight: hoja.scrollHeight,
       width: 816,
-      height: 1056,
-      windowWidth: 816
-    },
-    jsPDF: {
-      unit: "pt",
-      format: "letter",
-      orientation: "portrait"
-    }
-  };
+      height: hoja.scrollHeight
+    });
 
-  html2pdf().set(opciones).from(hoja).save().then(() => {
-    hoja.style.transform = escalaOriginal;
-    hoja.style.marginBottom = margenOriginal;
-    hoja.style.boxShadow = sombraOriginal;
-    hoja.style.borderRadius = radioOriginal;
-  });
+    const imgData = canvas.toDataURL("image/jpeg", 1.0);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "pt", "letter");
+
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+
+    const imgW = pageW;
+    const imgH = canvas.height * imgW / canvas.width;
+
+    // Si por algún motivo queda más largo que una hoja, crea páginas sin cortar.
+    let position = 0;
+    let heightLeft = imgH;
+
+    pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
+    heightLeft -= pageH;
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgH;
+      pdf.addPage();
+      pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
+      heightLeft -= pageH;
+    }
+
+    pdf.save(numero + "_" + cliente + ".pdf");
+  } catch (error) {
+    alert("No se pudo generar el PDF en este navegador. Intenta abrir el archivo en Safari o Chrome actualizado.");
+    console.error(error);
+  } finally {
+    hoja.style.transform = estilosOriginales.transform;
+    hoja.style.marginBottom = estilosOriginales.marginBottom;
+    hoja.style.boxShadow = estilosOriginales.boxShadow;
+    hoja.style.borderRadius = estilosOriginales.borderRadius;
+    hoja.style.width = estilosOriginales.width;
+    hoja.style.minHeight = estilosOriginales.minHeight;
+    hoja.style.overflow = estilosOriginales.overflow;
+    wrapper.style.height = estilosOriginales.wrapperHeight;
+    wrapper.style.overflow = estilosOriginales.wrapperOverflow;
+  }
 }
 
 function prepararFirma(canvasId) {
@@ -527,6 +563,8 @@ function prepararFirma(canvasId) {
 
   function ajustar() {
     const rect = canvas.getBoundingClientRect();
+    const imagenAnterior = canvas.toDataURL();
+
     canvas.width = rect.width * window.devicePixelRatio;
     canvas.height = rect.height * window.devicePixelRatio;
     ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
@@ -534,6 +572,14 @@ function prepararFirma(canvasId) {
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.strokeStyle = "#111";
+
+    if (imagenAnterior && imagenAnterior.length > 100) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      };
+      img.src = imagenAnterior;
+    }
   }
 
   ajustar();
